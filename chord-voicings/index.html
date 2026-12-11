@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guitar Chord Voicings Up the Neck: every shape for any chord (free chart)</title>
+<meta name="description" content="Pick a root and a chord type (major, minor, 7, maj7, m7, sus, dim, aug, 6, m6, add9) and see every voicing: open shape, E-shape barre and A-shape barre, with diagrams and the notes each one sounds.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/chord-voicings/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase;display:inline-block;margin-right:6px}
+select{font:600 18px monospace;padding:8px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0}
+#grid{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px}
+.v{border:2px solid var(--ink);background:#fff;padding:10px;width:190px}
+.v b{font:800 16px Georgia,serif;display:block}
+.v small{font:13px monospace;display:block}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a,.more a{color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>Chord <em>voicings</em> up the neck</h1>
+<p>One chord name, several places to play it. Choose a root and a chord type: the tool draws the open shape when one exists, then the two movable barre shapes, one rooted on the low E string and one rooted on the A string, with the fret where each starts and the notes it sounds.</p>
+<section class="card">
+<label>Root <select id="root"></select></label>
+<label>Type <select id="type"></select></label>
+<div id="grid"></div>
+</section>
+<h2>Why the same chord has several shapes</h2>
+<p>A movable shape keeps the same finger pattern and slides along the neck. The E-shape puts the root on the 6th string: the barre sits on the fret where the low E string plays the root (F at 1, G at 3, A at 5, C at 8). The A-shape puts the root on the 5th string, with the low E muted (C at 3, D at 5, E at 7). Knowing both lets you stay near the same area of the neck when the chords change, instead of jumping from fret 1 to fret 8.</p>
+<p>Every diagram here is checked against the chord formula: the notes it sounds are listed under it. One case is worth knowing. The E-shape diminished grip used by most chord charts also sounds the 6th (the double flat 7th), so it is really a dim7 chord. It works wherever a plain dim chord is written, and the tool labels the extra note so you know.</p>
+<table><tr><th>Shape</th><th>Root on</th><th>Barre fret for C</th></tr>
+<tr><td>Open</td><td>varies</td><td>none (C, A, D, E, G families)</td></tr>
+<tr><td>E-shape</td><td>6th string (low E)</td><td>8</td></tr>
+<tr><td>A-shape</td><td>5th string (A)</td><td>3</td></tr></table>
+<p class="more">Found a shape and want its name? Try <a href="../what-chord-am-i-playing/">what chord am I playing</a>. Need an easier key? Use the <a href="../">capo calculator</a>.</p>
+<div class="app">
+<strong>Want the diagrams on your phone while you play?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dchord-voicings">Chord Finder</a> has a library of 12 roots by 12 chord types with fretboard diagrams, a reverse chord finder, a capo helper and a tuner. Major, minor and 7 chords are free with ads. The other types and the alternate voicings up the neck are part of the optional Pro upgrade.
+</div>
+</main>
+<script>
+const D={"open":{"C|maj":[[-1,3,2,0,1,0]],"C|min":[[-1,3,5,5,4,3]],"C|7":[[-1,3,2,3,1,0]],"C|maj7":[[-1,3,2,0,0,0]],"C|add9":[[-1,3,2,0,3,0]],"A|maj":[[-1,0,2,2,2,0]],"A|min":[[-1,0,2,2,1,0]],"A|7":[[-1,0,2,0,2,0]],"A|maj7":[[-1,0,2,1,2,0]],"A|m7":[[-1,0,2,0,1,0]],"A|sus2":[[-1,0,2,2,0,0]],"A|sus4":[[-1,0,2,2,3,0]],"D|maj":[[-1,-1,0,2,3,2]],"D|min":[[-1,-1,0,2,3,1]],"D|7":[[-1,-1,0,2,1,2]],"D|maj7":[[-1,-1,0,2,2,2]],"D|m7":[[-1,-1,0,2,1,1]],"D|sus2":[[-1,-1,0,2,3,0]],"D|sus4":[[-1,-1,0,2,3,3]],"E|maj":[[0,2,2,1,0,0]],"E|min":[[0,2,2,0,0,0]],"E|7":[[0,2,0,1,0,0]],"E|maj7":[[0,2,1,1,0,0]],"E|m7":[[0,2,0,0,0,0]],"E|sus4":[[0,2,2,2,0,0]],"G|maj":[[3,2,0,0,0,3]],"G|7":[[3,2,0,0,0,1]],"G|maj7":[[3,2,0,0,0,2]],"F|maj":[[1,3,3,2,1,1]],"B|7":[[-1,2,1,2,0,2]]},"eRel":{"maj":[0,2,2,1,0,0],"min":[0,2,2,0,0,0],"7":[0,2,0,1,0,0],"maj7":[0,2,1,1,0,0],"m7":[0,2,0,0,0,0],"sus2":[0,2,4,4,0,0],"sus4":[0,2,2,2,0,0],"dim":[0,1,2,0,2,0],"aug":[0,3,2,1,1,0],"6":[0,2,2,1,2,0],"m6":[0,2,2,0,2,0],"add9":[0,2,4,1,0,2]},"aRel":{"maj":[-1,0,2,2,2,0],"min":[-1,0,2,2,1,0],"7":[-1,0,2,0,2,0],"maj7":[-1,0,2,1,2,0],"m7":[-1,0,2,0,1,0],"sus2":[-1,0,2,2,0,0],"sus4":[-1,0,2,2,3,0],"dim":[-1,0,1,2,1,-1],"aug":[-1,0,3,2,2,1],"6":[-1,0,2,2,2,2],"m6":[-1,0,2,2,1,2],"add9":[-1,0,2,4,2,0]}};
+const R=["A","A#","B","C","C#","D","D#","E","F","F#","G","G#"];
+const T=["maj","min","7","maj7","m7","sus2","sus4","dim","aug","6","m6","add9"];
+const L={maj:"",min:"m","7":"7",maj7:"maj7",m7:"m7",sus2:"sus2",sus4:"sus4",dim:"dim",aug:"aug","6":"6",m6:"m6",add9:"add9"};
+const IV={maj:[0,4,7],min:[0,3,7],"7":[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],sus2:[0,2,7],sus4:[0,5,7],dim:[0,3,6],aug:[0,4,8],"6":[0,4,7,9],m6:[0,3,7,9],add9:[0,2,4,7]};
+const OPEN=[7,0,5,10,2,7];
+function entry(r,t){
+ const v=(D.open[r+"|"+t]||[]).map(p=>["Open",p]);
+ const eb=((R.indexOf(r)-7)%12+12)%12,ab=R.indexOf(r)%12;
+ const mk=(b,rel)=>rel.map(x=>x<0?-1:b+x);
+ if(eb>=1&&eb<=9)v.push(["E-shape",mk(eb,D.eRel[t])]);
+ if(ab>=1&&ab<=9)v.push(["A-shape",mk(ab,D.aRel[t])]);
+ if(!v.length)v.push(["E-shape",mk(eb===0?12:eb,D.eRel[t])]);
+ return v;
+}
+function svg(p){
+ const f=p.filter(x=>x>0),lo=f.length?Math.min(...f):1,hi=f.length?Math.max(...f):1,base=hi<=5?1:lo;
+ let s='<svg viewBox="0 0 150 170" width="150" height="170" role="img">';
+ const x=i=>20+i*22,y=k=>30+k*26;
+ for(let k=0;k<=5;k++)s+=`<line x1="20" x2="130" y1="${y(k)}" y2="${y(k)}" stroke="#1b1a17" stroke-width="${k===0&&base===1?5:1.5}"/>`;
+ for(let i=0;i<6;i++)s+=`<line x1="${x(i)}" x2="${x(i)}" y1="30" y2="160" stroke="#1b1a17" stroke-width="1.5"/>`;
+ if(base>1)s+=`<text x="136" y="${y(0)+18}" font-size="12" font-family="monospace">${base}fr</text>`;
+ p.forEach((q,i)=>{
+  if(q<0)s+=`<text x="${x(i)}" y="22" font-size="14" text-anchor="middle" font-family="monospace">x</text>`;
+  else if(q===0)s+=`<circle cx="${x(i)}" cy="17" r="5" fill="none" stroke="#1b1a17" stroke-width="1.5"/>`;
+  else s+=`<circle cx="${x(i)}" cy="${y(q-base)+13}" r="8" fill="#b8431c"/>`;
+ });
+ return s+"</svg>";
+}
+function run(){
+ const r=rs.value,t=ts.value,root=R.indexOf(r),want=IV[t].map(i=>(root+i)%12);
+ grid.innerHTML=entry(r,t).map(([k,p])=>{
+  const got=[...new Set(p.map((q,i)=>q<0?null:(OPEN[i]+q)%12).filter(z=>z!==null))];
+  const extra=got.filter(z=>!want.includes(z));
+  const notes=got.sort((a,b)=>((a-root+12)%12)-((b-root+12)%12)).map(z=>R[z]).join(" ");
+  const ex=extra.length?"<small>extra note "+extra.map(z=>R[z]).join(" ")+(t==="dim"?" (sounds as dim7)":"")+"</small>":"";
+  return `<div class="v"><b>${r}${L[t]} · ${k}</b>${svg(p)}<small>${p.map(q=>q<0?"x":q).join(" ")}</small><small>notes ${notes}</small>${ex}</div>`;
+ }).join("");
+}
+const rs=document.getElementById("root"),ts=document.getElementById("type"),grid=document.getElementById("grid");
+R.forEach(r=>rs.add(new Option(r,r)));T.forEach(t=>ts.add(new Option(t==="maj"?"major":t==="min"?"minor":t,t)));
+rs.value="C";ts.value="maj";rs.onchange=run;ts.onchange=run;run();
+</script>
+</body>
+</html>
