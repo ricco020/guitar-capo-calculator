@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capo Calculator: which capo fret and chord shapes for any key (free)</title>
+<meta name="description" content="Free capo calculator: pick the key of your song and see which capo fret lets you play it with easy open chords (C, G, D, A, E shapes), and what each shape sounds like.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase}
+select,input{font:600 18px monospace;padding:8px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+tr.best td{background:#ffe9c9;font-weight:700}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>Which <em>capo</em> fret for my song?</h1>
+<p>You know the key a singer needs, but you want easy open chords. Pick the key and the calculator lists every capo position from 0 to 9, the open shapes you play, and flags the positions that use only common open shapes (C, A, G, E, D and their minors).</p>
+<section class="card">
+<label>Song key <select id="key"></select></label>
+<label>Mode <select id="mode"><option value="maj">Major</option><option value="min">Minor</option></select></label>
+<table id="res"><thead><tr><th>Capo</th><th>Play shapes in</th><th>Open chords you use (I, IV, V)</th><th>Easy?</th></tr></thead><tbody></tbody></table>
+<p><small>Sharps are shown; flats are the same notes (Bb = A#). Easy means the tonic, the IV and the V are all open-friendly shapes (A, C, D, E, G, Am, Dm, Em).</small></p>
+</section>
+<h2>How it works</h2>
+<p>A capo raises every open string by one semitone per fret. A chord shape in key <code>S</code> played with the capo at fret <code>n</code> sounds <code>n</code> semitones higher. So for a song in key <code>K</code>, the shape key is <code>K - n</code> semitones. The IV and V chords follow the major scale: +5 and +7 semitones from the tonic (for minor keys the relative minor is used: the same shapes as the major key 3 semitones above).</p>
+<h2>Quick reference</h2>
+<table><tr><th>Capo fret</th><th>C shapes sound as</th><th>G shapes sound as</th><th>D shapes sound as</th></tr>
+<tr><td>1</td><td>C#</td><td>G#</td><td>D#</td></tr><tr><td>2</td><td>D</td><td>A</td><td>E</td></tr><tr><td>3</td><td>D#</td><td>A#</td><td>F</td></tr><tr><td>4</td><td>E</td><td>B</td><td>F#</td></tr><tr><td>5</td><td>F</td><td>C</td><td>G</td></tr><tr><td>7</td><td>G</td><td>D</td><td>A</td></tr></table>
+<div class="app">
+<strong>Want it on your phone while you play?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcapo-calculator">Chord Finder</a> has a capo helper (pick the fret and a shape, see the chord that sounds), a chord library with fretboard diagrams and a guitar tuner. It shows ads, with an optional Pro upgrade.
+</div>
+</main>
+<script>
+const N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const OPEN_MAJ=["C","A","G","E","D"],OPEN_MIN=["A","E","D"];
+const key=document.getElementById("key"),mode=document.getElementById("mode"),tb=document.querySelector("#res tbody");
+N.forEach((n,i)=>key.add(new Option(n,i)));key.value=7;
+function render(){
+ const k=+key.value,minor=mode.value==="min";tb.innerHTML="";
+ for(let c=0;c<=9;c++){
+  const s=((k-c)%12+12)%12;
+  const I=N[s],IV=N[(s+5)%12],V=N[(s+7)%12];
+  const sfx=minor?"m":"";
+  // minor: i, iv minor, v minor (natural minor), simple version
+  const ch=minor?[I+"m",IV+"m",V+"m"]:[I,IV,V];
+  const open=(x)=>{const m=x.endsWith("m");const r=m?x.slice(0,-1):x;return m?OPEN_MIN.includes(r):OPEN_MAJ.includes(r)};
+  const easy=ch.every(open);
+  const tr=document.createElement("tr");if(easy)tr.className="best";
+  tr.innerHTML=`<td>${c===0?"none":c}</td><td>${I}${sfx}</td><td>${ch.join(" - ")}</td><td>${easy?"yes":""}</td>`;
+  tb.appendChild(tr);
+ }
+}
+key.onchange=mode.onchange=render;render();
+</script>
+</body></html>
