@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Chord Am I Playing? Guitar chord identifier from your fingering (free)</title>
+<meta name="description" content="Free guitar chord identifier: set the fret you press on each string (or mute it) and get the chord name, with the notes it contains. Works for 12 chord types, no signup.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/what-chord-am-i-playing/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase;display:inline-block;margin-right:6px}
+select{font:600 18px monospace;padding:8px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0}
+#out{font:800 34px Georgia,serif;margin:10px 0 2px}
+#out small{display:block;font:15px monospace;font-weight:400}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a,.more a{color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">FREE TOOL · RUNS IN YOUR BROWSER · NOTHING IS SENT</p>
+<h1>What <em>chord</em> am I playing?</h1>
+<p>You found a shape on the fretboard and want its name. For each string, from the thick low E to the thin high e, choose the fret you press: <code>x</code> if the string is muted, <code>0</code> if it rings open. The tool names the chord from the notes you actually sound.</p>
+<section class="card">
+<div id="strings"></div>
+<div id="out"></div>
+</section>
+<h2>How it works</h2>
+<p>In standard tuning the open strings are E, A, D, G, B, e. Pressing fret <code>f</code> raises a string by <code>f</code> semitones, so each string gives one of the 12 notes. Octaves do not matter: the tool collects the distinct notes you sound, then compares them with the note set of each chord (root, third, fifth and so on). A match gives the name. If your shape has the lowest sounding note equal to the root, that name is shown first, which is why a C shape with C in the bass reads as C and not as an inversion-style alternative.</p>
+<p>If your notes are only part of a bigger chord (for example a two-note power shape plus one extra), the tool lists the closest guesses instead and says so. You need at least three different notes for a result.</p>
+<table><tr><th>Chord type</th><th>Notes from the root (semitones)</th></tr>
+<tr><td>major</td><td>0, 4, 7</td></tr><tr><td>minor</td><td>0, 3, 7</td></tr><tr><td>7</td><td>0, 4, 7, 10</td></tr><tr><td>maj7</td><td>0, 4, 7, 11</td></tr><tr><td>m7</td><td>0, 3, 7, 10</td></tr><tr><td>sus2 / sus4</td><td>0, 2, 7 / 0, 5, 7</td></tr><tr><td>dim / aug</td><td>0, 3, 6 / 0, 4, 8</td></tr><tr><td>6 / m6 / add9</td><td>0, 4, 7, 9 / 0, 3, 7, 9 / 0, 2, 4, 7</td></tr></table>
+<p class="more">Need a capo to make a hard key playable? Use the <a href="../">capo calculator</a>.</p>
+<div class="app">
+<strong>Want it on your phone while you play?</strong> The Android app <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dwhat-chord-am-i-playing">Chord Finder</a> has a reverse chord finder (tap frets, see the name), a chord library with fretboard diagrams, a capo helper and a guitar tuner. It shows ads, with an optional Pro upgrade.
+</div>
+</main>
+<script>
+const N=["A","A#","B","C","C#","D","D#","E","F","F#","G","G#"];
+const OPEN=[7,0,5,10,2,7],NAMES=["low E","A","D","G","B","high e"];
+const T={"":[0,4,7],"m":[0,3,7],"7":[0,4,7,10],"maj7":[0,4,7,11],"m7":[0,3,7,10],"sus2":[0,2,7],"sus4":[0,5,7],"dim":[0,3,6],"aug":[0,4,8],"6":[0,4,7,9],"m6":[0,3,7,9],"add9":[0,2,4,7]};
+const box=document.getElementById("strings"),out=document.getElementById("out");
+const sel=[];
+NAMES.forEach((n,i)=>{
+ const l=document.createElement("label");l.textContent=n+" ";
+ const s=document.createElement("select");
+ s.add(new Option("x (muted)",-1));
+ for(let f=0;f<=15;f++)s.add(new Option(f===0?"0 (open)":String(f),f));
+ s.value=[-1,3,2,0,1,0][i];
+ s.onchange=run;l.appendChild(s);box.appendChild(l);sel.push(s);
+});
+function run(){
+ const pos=sel.map(s=>+s.value);
+ const played=new Set();let bass=null;
+ pos.forEach((p,i)=>{if(p<0)return;const pc=(OPEN[i]+p)%12;played.add(pc);if(bass===null)bass=pc;});
+ if(played.size<3){out.innerHTML="Sound at least 3 different notes<small>Muted strings and repeated notes do not count.</small>";return;}
+ const ex=[],pa=[];
+ for(let r=0;r<12;r++)for(const t in T){
+  const set=new Set(T[t].map(x=>(r+x)%12));
+  const all=[...played].every(x=>set.has(x));
+  if(!all)continue;
+  const m={name:N[r]+t,root:r,bass:bass===r,set};
+  if(set.size===played.size)ex.push(m);else if(played.size<set.size)pa.push(m);
+ }
+ const srt=a=>a.sort((x,y)=>(y.bass-x.bass));
+ const notes=[...played].sort((a,b)=>a-b).map(x=>N[x]).join(" ");
+ if(ex.length){srt(ex);out.innerHTML=ex.map(m=>m.name).join(" or ")+"<small>Notes you sound: "+notes+(ex[0].bass?" (root in the bass)":"")+"</small>";}
+ else if(pa.length){srt(pa);out.innerHTML="No exact match. Closest: "+pa.slice(0,6).map(m=>m.name).join(", ")+"<small>Notes you sound: "+notes+" (part of a bigger chord)</small>";}
+ else out.innerHTML="No chord found<small>Notes you sound: "+notes+"</small>";
+}
+run();
+</script>
+</body></html>
