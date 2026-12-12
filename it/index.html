@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calcolatore capotasto: quale tasto e quali posizioni per ogni tonalità (gratis)</title>
+<meta name="description" content="Calcolatore di capotasto gratis: scegli la tonalità del brano e vedi a quale tasto mettere il capotasto per suonarlo con accordi aperti facili (posizioni C, G, D, A, E) e come suona ogni posizione.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/it/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/guitar-capo-calculator/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/guitar-capo-calculator/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/guitar-capo-calculator/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/guitar-capo-calculator/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/guitar-capo-calculator/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/guitar-capo-calculator/it/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/guitar-capo-calculator/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase}
+select,input{font:600 18px monospace;padding:8px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+tr.best td{background:#ffe9c9;font-weight:700}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">STRUMENTO GRATUITO · NEL TUO BROWSER · NIENTE VIENE INVIATO · <a href="../" hreflang="en" style="color:inherit">English</a></p>
+<h1>A quale tasto metto il <em>capotasto</em>?</h1>
+<p>Conosci la tonalità che serve a chi canta, ma vuoi accordi aperti facili. Scegli la tonalità: il calcolatore elenca ogni posizione del capotasto da 0 a 9, le posizioni che suoni e segnala quelle che usano solo accordi aperti comuni (C, A, G, E, D e i loro minori). Gli accordi sono in notazione anglosassone: Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Si = B.</p>
+<section class="card">
+<label>Tonalità <select id="key"></select></label>
+<label>Modo <select id="mode"><option value="maj">Maggiore</option><option value="min">Minore</option></select></label>
+<table id="res"><thead><tr><th>Capotasto</th><th>Posizioni in</th><th>Accordi aperti usati (I, IV, V)</th><th>Facile?</th></tr></thead><tbody></tbody></table>
+<p><small>Sono mostrati i diesis, i bemolle sono le stesse note (Bb = A#). Facile significa che tonica, IV e V sono tutte posizioni aperte facili (A, C, D, E, G, Am, Dm, Em).</small></p>
+</section>
+<h2>Come funziona</h2>
+<p>Il capotasto alza ogni corda a vuoto di un semitono per tasto. Una posizione nella tonalità <code>S</code> con il capotasto al tasto <code>n</code> suona <code>n</code> semitoni più in alto. Per un brano in <code>K</code>, la tonalità delle posizioni è quindi <code>K - n</code> semitoni. Gli accordi IV e V stanno a +5 e +7 semitoni dalla tonica. In minore lo strumento usa i tre accordi minori i, iv e v (minore naturale).</p>
+<h2>Riferimento rapido</h2>
+<table><tr><th>Tasto</th><th>Posizioni di C suonano come</th><th>Posizioni di G suonano come</th><th>Posizioni di D suonano come</th></tr>
+<tr><td>1</td><td>C#</td><td>G#</td><td>D#</td></tr><tr><td>2</td><td>D</td><td>A</td><td>E</td></tr><tr><td>3</td><td>D#</td><td>A#</td><td>F</td></tr><tr><td>4</td><td>E</td><td>B</td><td>F#</td></tr><tr><td>5</td><td>F</td><td>C</td><td>G</td></tr><tr><td>7</td><td>G</td><td>D</td><td>A</td></tr></table>
+<p>Hai una posizione e cerchi il nome? Prova il <a href="../what-chord-am-i-playing/" hreflang="en">riconoscitore di accordi</a> (in inglese): imposta il tasto su ogni corda e ottieni l’accordo.</p>
+<p>Tutti i modi di suonare un accordo: le <a href="../chord-voicings/" hreflang="en">posizioni sul manico</a> (in inglese), diagrammi aperti, forma E e forma A per 144 accordi.</p>
+<p class="more">Un brano intero da cambiare di tonalità? Incollalo nel <a href="../transpose-chords/it/">traspositore di accordi</a>.</p>
+<div class="app">
+<strong>Lo vuoi sul telefono mentre suoni?</strong> L’app Android <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;hl=it&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcapo-calculator-it">Accordi Chitarra (Chord Finder)</a> ha un assistente capotasto (scegli il tasto e una posizione, vedi l’accordo che suona), una libreria di accordi con diagrammi e un accordatore. Mostra pubblicità, con un’opzione Pro.
+</div>
+</main>
+<script>
+const N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const OPEN_MAJ=["C","A","G","E","D"],OPEN_MIN=["A","E","D"];
+const key=document.getElementById("key"),mode=document.getElementById("mode"),tb=document.querySelector("#res tbody");
+N.forEach((n,i)=>key.add(new Option(n,i)));key.value=7;
+function render(){
+ const k=+key.value,minor=mode.value==="min";tb.innerHTML="";
+ for(let c=0;c<=9;c++){
+  const s=((k-c)%12+12)%12;
+  const I=N[s],IV=N[(s+5)%12],V=N[(s+7)%12];
+  const sfx=minor?"m":"";
+  // minor: i, iv minor, v minor (natural minor), simple version
+  const ch=minor?[I+"m",IV+"m",V+"m"]:[I,IV,V];
+  const open=(x)=>{const m=x.endsWith("m");const r=m?x.slice(0,-1):x;return m?OPEN_MIN.includes(r):OPEN_MAJ.includes(r)};
+  const easy=ch.every(open);
+  const tr=document.createElement("tr");if(easy)tr.className="best";
+  tr.innerHTML=`<td>${c===0?"nessuno":c}</td><td>${I}${sfx}</td><td>${ch.join(" - ")}</td><td>${easy?"sì":""}</td>`;
+  tb.appendChild(tr);
+ }
+}
+key.onchange=mode.onchange=render;render();
+</script>
+</body></html>

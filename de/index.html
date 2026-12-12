@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kapodaster-Rechner: welcher Bund und welche Griffe für jede Tonart (kostenlos)</title>
+<meta name="description" content="Kostenloser Kapodaster-Rechner: Tonart des Songs wählen und sehen, in welchen Bund der Kapo muss, damit Sie mit einfachen offenen Akkorden spielen (C-, G-, D-, A-, E-Griffe), und wie jeder Griff klingt.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/de/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/guitar-capo-calculator/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/guitar-capo-calculator/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/guitar-capo-calculator/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/guitar-capo-calculator/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/guitar-capo-calculator/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/guitar-capo-calculator/it/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/guitar-capo-calculator/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:820px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase}
+select,input{font:600 18px monospace;padding:8px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+tr.best td{background:#ffe9c9;font-weight:700}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a{color:var(--acc);font-weight:700}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">KOSTENLOSES TOOL · LÄUFT IM BROWSER · NICHTS WIRD GESENDET · <a href="../" hreflang="en" style="color:inherit">English</a></p>
+<h1>In welchen Bund kommt der <em>Kapodaster</em>?</h1>
+<p>Sie kennen die Tonart, die die Sängerin oder der Sänger braucht, wollen aber einfache offene Akkorde. Wählen Sie die Tonart: der Rechner zeigt jede Kapo-Position von 0 bis 9, die Griffe, die Sie spielen, und markiert die Positionen, die nur gängige offene Akkorde brauchen (C, A, G, E, D und ihre Mollakkorde). Schreibweise international: B steht für das deutsche H, Bb für das deutsche B.</p>
+<section class="card">
+<label>Tonart <select id="key"></select></label>
+<label>Tongeschlecht <select id="mode"><option value="maj">Dur</option><option value="min">Moll</option></select></label>
+<table id="res"><thead><tr><th>Kapo</th><th>Griffe in</th><th>Offene Akkorde (I, IV, V)</th><th>Einfach?</th></tr></thead><tbody></tbody></table>
+<p><small>Angezeigt werden Kreuze, Bs sind dieselben Töne (Bb = A#). Einfach heißt: Tonika, IV und V sind alle leichte offene Griffe (A, C, D, E, G, Am, Dm, Em).</small></p>
+</section>
+<h2>So funktioniert es</h2>
+<p>Der Kapodaster hebt jede leere Saite pro Bund um einen Halbton. Ein Griff in der Tonart <code>S</code> mit Kapo im Bund <code>n</code> klingt <code>n</code> Halbtöne höher. Für einen Song in <code>K</code> ist die Grifftonart also <code>K - n</code> Halbtöne. IV und V liegen +5 und +7 Halbtöne über der Tonika. In Moll nimmt das Tool die drei Mollakkorde i, iv und v (natürliches Moll).</p>
+<h2>Schnellübersicht</h2>
+<table><tr><th>Kapo-Bund</th><th>C-Griffe klingen als</th><th>G-Griffe klingen als</th><th>D-Griffe klingen als</th></tr>
+<tr><td>1</td><td>C#</td><td>G#</td><td>D#</td></tr><tr><td>2</td><td>D</td><td>A</td><td>E</td></tr><tr><td>3</td><td>D#</td><td>A#</td><td>F</td></tr><tr><td>4</td><td>E</td><td>B</td><td>F#</td></tr><tr><td>5</td><td>F</td><td>C</td><td>G</td></tr><tr><td>7</td><td>G</td><td>D</td><td>A</td></tr></table>
+<p>Sie haben einen Griff und suchen den Namen? Probieren Sie die <a href="../what-chord-am-i-playing/" hreflang="en">Akkord-Erkennung</a> (Englisch): Bund pro Saite setzen und den Akkord erhalten.</p>
+<p>Alle Griffe eines Akkords: die <a href="../chord-voicings/" hreflang="en">Griffe auf dem Griffbrett</a> (Englisch), offene, E-Form- und A-Form-Diagramme für 144 Akkorde.</p>
+<p class="more">Einen ganzen Song in eine andere Tonart bringen? Fügen Sie ihn in den <a href="../transpose-chords/de/">Akkord-Transponierer</a> ein.</p>
+<div class="app">
+<strong>Beim Spielen auf dem Handy?</strong> Die Android-App <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;hl=de&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dcapo-calculator-de">Gitarrenakkorde (Chord Finder)</a> hat einen Kapo-Helfer (Bund und Griff wählen, klingenden Akkord sehen), eine Akkordbibliothek mit Griffbildern und ein Stimmgerät. Sie zeigt Werbung, mit optionalem Pro-Upgrade.
+</div>
+</main>
+<script>
+const N=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const OPEN_MAJ=["C","A","G","E","D"],OPEN_MIN=["A","E","D"];
+const key=document.getElementById("key"),mode=document.getElementById("mode"),tb=document.querySelector("#res tbody");
+N.forEach((n,i)=>key.add(new Option(n,i)));key.value=7;
+function render(){
+ const k=+key.value,minor=mode.value==="min";tb.innerHTML="";
+ for(let c=0;c<=9;c++){
+  const s=((k-c)%12+12)%12;
+  const I=N[s],IV=N[(s+5)%12],V=N[(s+7)%12];
+  const sfx=minor?"m":"";
+  // minor: i, iv minor, v minor (natural minor), simple version
+  const ch=minor?[I+"m",IV+"m",V+"m"]:[I,IV,V];
+  const open=(x)=>{const m=x.endsWith("m");const r=m?x.slice(0,-1):x;return m?OPEN_MIN.includes(r):OPEN_MAJ.includes(r)};
+  const easy=ch.every(open);
+  const tr=document.createElement("tr");if(easy)tr.className="best";
+  tr.innerHTML=`<td>${c===0?"ohne":c}</td><td>${I}${sfx}</td><td>${ch.join(" - ")}</td><td>${easy?"ja":""}</td>`;
+  tb.appendChild(tr);
+ }
+}
+key.onchange=mode.onchange=render;render();
+</script>
+</body></html>
