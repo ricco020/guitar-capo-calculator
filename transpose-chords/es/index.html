@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transponer acordes: pega una canción y cambia de tono (gratis, la letra queda alineada)</title>
+<meta name="description" content="Transpositor de acordes gratis: pega una canción con los acordes sobre la letra o entre corchetes ChordPro [Am], súbela o bájala por semitonos y obtén una sugerencia de cejilla con posiciones abiertas fáciles. Funciona en tu navegador.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/es/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/it/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase;margin-right:6px}
+select,button{font:600 17px monospace;padding:7px 10px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+textarea,pre{width:100%;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--ink);padding:10px;background:#fff;white-space:pre;overflow-x:auto}
+textarea{min-height:230px}
+pre{min-height:120px;margin:6px 0}
+#st{font:800 22px monospace;display:inline-block;min-width:3.2em;text-align:center}
+#capo{font:15px monospace;background:#fff6ea;border-left:4px solid var(--acc);padding:8px 10px}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a,.more a{color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">HERRAMIENTA GRATIS · EN TU NAVEGADOR · NO SE ENVÍA NADA · <a href="../" hreflang="en" style="color:inherit">English</a></p>
+<h1>Transponer <em>acordes</em> sin descuadrar la letra</h1>
+<p>Pega la canción tal como la encontraste: acordes en la línea sobre la letra, o corchetes ChordPro como <code>[Am]palabra</code>. Súbela o bájala un semitono cada vez. Cambian todos los acordes, también los bajos (<code>D/F#</code> pasa a <code>E/G#</code>), y cada acorde sigue sobre la sílaba donde estaba. La letra, los nombres de partes como <code>[Estribillo]</code> y las líneas <code>{title: ...}</code> no se tocan.</p>
+<p><b>Cifrado americano.</b> La herramienta y la app leen los acordes con letras: Do = C, Re = D, Mi = E, Fa = F, Sol = G, La = A, Si = B. Un <code>Lam</code> se escribe <code>Am</code>, un <code>Sib</code> se escribe <code>Bb</code>.</p>
+<section class="card">
+<label for="src">Tu canción con acordes</label>
+<textarea id="src" spellcheck="false">{title: Canción de ejemplo}
+[Estrofa]
+Bb          Eb
+Bajando por el camino del río
+Gm          F
+Cantando lo que el agua sabe
+[Estribillo]
+[Eb]Llévame a [F]casa, [Bb]llévame a [Gm]casa</textarea>
+<div>
+<button id="down" aria-label="Bajar un semitono">&minus;1</button><span id="st">0</span><button id="up" aria-label="Subir un semitono">+1</button>
+<label for="mode">Escritura</label><select id="mode"><option value="auto">auto (como la canción)</option><option value="sharps">sostenidos #</option><option value="flats">bemoles b</option></select>
+<button id="copy">Copiar resultado</button>
+</div>
+<pre id="out" aria-live="polite"></pre>
+<div id="capo"></div>
+</section>
+<h2>Cómo funciona</h2>
+<p>Un acorde es una fundamental, una calidad y a veces un bajo. Transponer mueve la fundamental y el bajo el mismo número de semitonos en el círculo de 12 notas y mantiene la calidad: <code>Cmaj7</code> un semitono abajo es <code>Bmaj7</code>, <code>Am</code> dos arriba es <code>Bm</code>. Doce semitonos devuelven el mismo tono.</p>
+<p>Escritura: en modo auto, la herramienta usa bemoles si la canción usa bemoles y ningún sostenido, si no usa sostenidos. Una canción en <code>Bb</code> subida un semitono da <code>B</code>, luego <code>C</code>, nunca <code>A##</code>. Puedes elegir sostenidos o bemoles.</p>
+<p>Una línea solo cuenta como línea de acordes si cada palabra es un acorde (se aceptan las barras <code>|</code>, <code>-</code> y <code>N.C.</code>). Cuando el nombre nuevo es más largo (<code>G</code> a <code>G#</code>), el siguiente acorde solo se desplaza si no queda espacio, para seguir lo más cerca posible de su palabra.</p>
+<h2>Sugerencia de cejilla</h2>
+<p>Tras cada cambio, la herramienta prueba la cejilla (capo) en los trastes 1 a 7 y cuenta cuántos acordes pasan a ser posiciones abiertas de principiante (C, G, D, A, E, Am, Em, Dm). Propone el traste que da más, o indica que la canción ya se toca mejor sin cejilla.</p>
+<table><tr><th>Canción en</th><th>Cejilla</th><th>Posiciones que tocas</th></tr>
+<tr><td>Bb, Eb, F</td><td>1</td><td>A, D, E</td></tr>
+<tr><td>Ab, Db, Eb, Fm</td><td>1</td><td>G, C, D, Em</td></tr>
+<tr><td>G, C, D, Em</td><td>ninguna</td><td>G, C, D, Em</td></tr></table>
+<p class="more">¿Quieres elegir la cejilla a partir de un tono de destino? Usa la <a href="../../" hreflang="en">calculadora de cejilla</a> (en inglés). ¿Tienes una forma y buscas su nombre? Prueba <a href="../../what-chord-am-i-playing/" hreflang="en">what chord am I playing</a>. Otras posiciones de un acorde: la <a href="../../chord-voicings/" hreflang="en">tabla de posiciones</a>.</p>
+<div class="app">
+<strong>Lleva tus canciones en el teléfono.</strong> La app Android <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;hl=es&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dtranspose-chords-es">Acordes Guitarra (Chord Finder)</a> tiene el mismo cancionero: pega o importa un archivo ChordPro (.cho) o de texto, transpón con un toque, mira la sugerencia de cejilla, desplázate automáticamente mientras tocas y toca un acorde para ver su diagrama. La versión gratis guarda 2 canciones, Pro guarda todas las que quieras y desbloquea todos los tipos de acorde y posiciones. También tiene biblioteca de acordes, identificador de acordes y afinador. No incluye canciones: cada una la pones tú.
+</div>
+</main>
+<script>
+// Port de lib/util/song_sheet.dart (SongParser.isChord/isChordLine, SongTranspose).
+const SH=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FL=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const RE_CHORD=/^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?[0-9]*(?:(?:sus|add|maj|b|#|\+|-)[0-9]+)*(?:\/[A-G][#b]?)?$/;
+const RE_FORM=/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/;
+const isChord=s=>RE_CHORD.test(s);
+function isChordLine(line){const w=line.match(/\S+/g);if(!w)return false;let n=0;for(const m of w){if(isChord(m))n++;else if(m!=="|"&&m!=="-"&&m!=="N.C.")return false;}return n>0;}
+const rank=n=>{const i=SH.indexOf(n);return i>=0?i:FL.indexOf(n);};
+const note=(n,st,fl)=>(fl?FL:SH)[(((rank(n)+st)%12)+12)%12];
+function chord(sym,st,fl){if(st%12===0)return sym;const m=RE_FORM.exec(sym);if(!m)return sym;return note(m[1],st,fl)+m[2]+(m[3]?"/"+note(m[3],st,fl):"");}
+function usesFlats(chords){let b=false;for(const c of chords){const m=RE_FORM.exec(c);if(!m)continue;for(const n of [m[1],m[3]]){if(!n||n.length<2)continue;if(n[1]==="#")return false;b=true;}}return b;}
+const isDirective=t=>/^\{\s*[a-zA-Z_]+\s*(?::\s*.*?)?\s*\}$/.test(t);
+function chordsOf(text){const seen=new Set(),out=[];const add=c=>{if(!seen.has(c)){seen.add(c);out.push(c);}};
+ for(const raw of text.replace(/\r\n?/g,"\n").split("\n")){const l=raw.replace(/\t/g,"    ");const t=l.trim();if(!t||isDirective(t))continue;
+  const br=[...l.matchAll(/\[([^\]]*)\]/g)];
+  if(br.length){if(br.every(m=>isChord(m[1].trim()))){br.forEach(m=>add(m[1].trim()));}continue;}
+  if(isChordLine(l))(l.match(/\S+/g)).filter(isChord).forEach(add);}
+ return out;}
+function transposeLine(l,st,fl){
+ const br=[...l.matchAll(/\[([^\]]*)\]/g)];
+ if(br.length){if(br.every(m=>isChord(m[1].trim())))return l.replace(/\[([^\]]*)\]/g,(a,c)=>"["+chord(c.trim(),st,fl)+"]");return l;}
+ if(!isChordLine(l))return l;
+ let out="";for(const m of l.matchAll(/\S+/g)){const tok=isChord(m[0])?chord(m[0],st,fl):m[0];
+  if(out.length<m.index)out+=" ".repeat(m.index-out.length);else if(out.length)out+=" ";out+=tok;}
+ return out;}
+function transposeText(text,st,mode){const ch=chordsOf(text);const fl=mode==="flats"?true:mode==="sharps"?false:usesFlats(ch);
+ return text.replace(/\r\n?/g,"\n").split("\n").map(raw=>{const l=raw.replace(/\t/g,"    ");return isDirective(l.trim())?raw:transposeLine(l,st,fl);}).join("\n");}
+const OPEN_MAJ=new Set(["C","G","D","A","E"]),OPEN_MIN=new Set(["A","E","D"]);
+function isOpen(sym){const m=RE_FORM.exec(sym);if(!m)return false;const n=SH[rank(m[1])],s=m[2];const minor=(s.startsWith("m")&&!s.startsWith("maj"))||s.startsWith("min");return minor?OPEN_MIN.has(n):OPEN_MAJ.has(n);}
+const opens=(ch,capo)=>ch.filter(c=>isOpen(chord(c,-capo,false))).length;
+function suggestCapo(ch){if(!ch.length)return 0;let best=0,score=opens(ch,0);for(let c=1;c<=7;c++){const s=opens(ch,c);if(s>score){score=s;best=c;}}return best;}
+if(typeof module!=="undefined")module.exports={chord,usesFlats,suggestCapo,transposeText,chordsOf,isChord};
+
+const src=document.getElementById("src"),out=document.getElementById("out"),stEl=document.getElementById("st"),mode=document.getElementById("mode"),capoEl=document.getElementById("capo");
+let st=0;
+function render(){
+ const r=transposeText(src.value,st,mode.value);out.textContent=r;
+ stEl.textContent=(st>0?"+":"")+st;
+ const ch=chordsOf(r);
+ if(!ch.length){capoEl.textContent="Aún no hay acordes. Ponlos en su propia línea sobre la letra, o entre corchetes como [Am].";return;}
+ const c=suggestCapo(ch);
+ capoEl.textContent=c?"Más fácil con cejilla en el traste "+c+": toca "+ch.map(x=>chord(x,-c,false)).join(", ")+" (suena como "+ch.join(", ")+").":"Acordes: "+ch.join(", ")+". Este tono ya se toca mejor sin cejilla.";
+}
+document.getElementById("up").onclick=()=>{st=st>=11?0:st+1;render();};
+document.getElementById("down").onclick=()=>{st=st<=-11?0:st-1;render();};
+mode.onchange=render;src.oninput=render;
+document.getElementById("copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(out.textContent);
+render();
+</script>
+</body>
+</html>

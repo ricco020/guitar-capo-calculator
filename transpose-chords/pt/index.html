@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transpor acordes: cole uma cifra e mude o tom (grátis, a letra continua alinhada)</title>
+<meta name="description" content="Transpositor de cifras grátis: cole uma música com os acordes acima da letra ou entre colchetes ChordPro [Am], suba ou desça por semitons e receba uma sugestão de capotraste com acordes abertos fáceis. Funciona no seu navegador.">
+<link rel="canonical" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/pt/">
+<link rel="alternate" hreflang="en" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/">
+<link rel="alternate" hreflang="fr" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/fr/">
+<link rel="alternate" hreflang="es" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/pt/">
+<link rel="alternate" hreflang="de" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/de/">
+<link rel="alternate" hreflang="it" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/it/">
+<link rel="alternate" hreflang="x-default" href="https://ricco020.github.io/guitar-capo-calculator/transpose-chords/">
+<style>
+:root{--ink:#1b1a17;--paper:#f6f0e2;--acc:#b8431c;--line:#d8ccb0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Georgia,serif}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}
+h1{font:800 clamp(28px,6vw,46px)/1.08 Georgia,serif;margin:8px 0}
+h1 em{color:var(--acc);font-style:normal}
+.card{background:#fffdf6;border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;margin:20px 0}
+label{font:600 13px monospace;text-transform:uppercase;margin-right:6px}
+select,button{font:600 17px monospace;padding:7px 10px;border:2px solid var(--ink);background:#fff;margin:4px 8px 8px 0;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+textarea,pre{width:100%;font:15px/1.45 ui-monospace,Menlo,Consolas,monospace;border:2px solid var(--ink);padding:10px;background:#fff;white-space:pre;overflow-x:auto}
+textarea{min-height:230px}
+pre{min-height:120px;margin:6px 0}
+#st{font:800 22px monospace;display:inline-block;min-width:3.2em;text-align:center}
+#capo{font:15px monospace;background:#fff6ea;border-left:4px solid var(--acc);padding:8px 10px}
+.app{border:2px dashed var(--acc);padding:14px;margin-top:28px;background:#fff6ea}
+.app a,.more a{color:var(--acc);font-weight:700}
+table{border-collapse:collapse;width:100%;font:16px monospace}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+</style>
+</head>
+<body><main class="wrap">
+<p style="font:600 13px monospace;letter-spacing:.08em">FERRAMENTA GRÁTIS · NO SEU NAVEGADOR · NADA É ENVIADO · <a href="../" hreflang="en" style="color:inherit">English</a></p>
+<h1>Transpor <em>acordes</em> sem desalinhar a letra</h1>
+<p>Cole a música do jeito que você encontrou: acordes na linha acima da letra, ou colchetes ChordPro como <code>[Am]palavra</code>. Suba ou desça um semitom por vez. Todos os acordes mudam, inclusive os baixos (<code>D/F#</code> vira <code>E/G#</code>), e cada acorde fica sobre a sílaba onde estava. A letra, nomes de partes como <code>[Refrão]</code> e linhas <code>{title: ...}</code> não mudam.</p>
+<p><b>Cifra em letras.</b> A ferramenta e o app leem os acordes em letras, como nas cifras brasileiras: Dó = C, Ré = D, Mi = E, Fá = F, Sol = G, Lá = A, Si = B. Um <code>Lá menor</code> se escreve <code>Am</code>, um <code>Si bemol</code> se escreve <code>Bb</code>.</p>
+<section class="card">
+<label for="src">Sua cifra</label>
+<textarea id="src" spellcheck="false">{title: Música de exemplo}
+[Estrofe]
+Bb          Eb
+Descendo pela estrada do rio
+Gm          F
+Cantando o que a água sabe
+[Refrão]
+[Eb]Me leva pra [F]casa, [Bb]me leva pra [Gm]casa</textarea>
+<div>
+<button id="down" aria-label="Descer um semitom">&minus;1</button><span id="st">0</span><button id="up" aria-label="Subir um semitom">+1</button>
+<label for="mode">Escrita</label><select id="mode"><option value="auto">auto (como a cifra)</option><option value="sharps">sustenidos #</option><option value="flats">bemóis b</option></select>
+<button id="copy">Copiar resultado</button>
+</div>
+<pre id="out" aria-live="polite"></pre>
+<div id="capo"></div>
+</section>
+<h2>Como funciona</h2>
+<p>Um acorde é uma fundamental, uma qualidade e às vezes um baixo. Transpor move a fundamental e o baixo pelo mesmo número de semitons no círculo de 12 notas e mantém a qualidade: <code>Cmaj7</code> um semitom abaixo é <code>Bmaj7</code>, <code>Am</code> dois acima é <code>Bm</code>. Doze semitons voltam ao mesmo tom.</p>
+<p>Escrita: no modo auto, a ferramenta usa bemóis se a cifra usa bemóis e nenhum sustenido, senão usa sustenidos. Uma cifra em <code>Bb</code> subida um semitom dá <code>B</code>, depois <code>C</code>, nunca <code>A##</code>. Você pode escolher sustenidos ou bemóis.</p>
+<p>Uma linha só conta como linha de acordes se cada palavra for um acorde (barras <code>|</code>, <code>-</code> e <code>N.C.</code> são aceitos). Quando o nome novo é mais longo (<code>G</code> para <code>G#</code>), o acorde seguinte só é empurrado se não sobrar espaço, para ficar o mais perto possível da sua palavra.</p>
+<h2>Sugestão de capotraste</h2>
+<p>Depois de cada mudança, a ferramenta testa o capotraste nas casas 1 a 7 e conta quantos acordes viram formas abertas de iniciante (C, G, D, A, E, Am, Em, Dm). Ela sugere a casa que dá mais, ou avisa que a música já fica melhor sem capotraste.</p>
+<table><tr><th>Música em</th><th>Capotraste</th><th>Formas que você toca</th></tr>
+<tr><td>Bb, Eb, F</td><td>1</td><td>A, D, E</td></tr>
+<tr><td>Ab, Db, Eb, Fm</td><td>1</td><td>G, C, D, Em</td></tr>
+<tr><td>G, C, D, Em</td><td>nenhum</td><td>G, C, D, Em</td></tr></table>
+<p class="more">Quer escolher o capotraste a partir de um tom de destino? Use a <a href="../../" hreflang="en">calculadora de capotraste</a> (em inglês). Tem uma forma e quer o nome? Experimente <a href="../../what-chord-am-i-playing/" hreflang="en">what chord am I playing</a>. Outras formas de um acorde: a <a href="../../chord-voicings/" hreflang="en">tabela de posições</a>.</p>
+<div class="app">
+<strong>Leve suas músicas no celular.</strong> O app Android <a href="https://play.google.com/store/apps/details?id=com.play3rs.chordfinder&amp;hl=pt-BR&amp;referrer=utm_source%3Dgithubpages%26utm_medium%3Dtool%26utm_campaign%3Dtranspose-chords-pt">Acordes Violão (Chord Finder)</a> tem o mesmo caderno: cole ou importe um arquivo ChordPro (.cho) ou de texto, transponha com um toque, veja a sugestão de capotraste, role automaticamente enquanto toca e toque em um acorde para ver o diagrama. A versão grátis guarda 2 músicas, a Pro guarda quantas você quiser e libera todos os tipos de acorde e posições. Tem também biblioteca de acordes, identificador de acordes e afinador. Nenhuma música vem incluída: cada cifra vem de você.
+</div>
+</main>
+<script>
+// Port de lib/util/song_sheet.dart (SongParser.isChord/isChordLine, SongTranspose).
+const SH=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+const FL=["C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"];
+const RE_CHORD=/^[A-G][#b]?(?:maj|min|dim|aug|sus|add|m|M|\+|°)?[0-9]*(?:(?:sus|add|maj|b|#|\+|-)[0-9]+)*(?:\/[A-G][#b]?)?$/;
+const RE_FORM=/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/;
+const isChord=s=>RE_CHORD.test(s);
+function isChordLine(line){const w=line.match(/\S+/g);if(!w)return false;let n=0;for(const m of w){if(isChord(m))n++;else if(m!=="|"&&m!=="-"&&m!=="N.C.")return false;}return n>0;}
+const rank=n=>{const i=SH.indexOf(n);return i>=0?i:FL.indexOf(n);};
+const note=(n,st,fl)=>(fl?FL:SH)[(((rank(n)+st)%12)+12)%12];
+function chord(sym,st,fl){if(st%12===0)return sym;const m=RE_FORM.exec(sym);if(!m)return sym;return note(m[1],st,fl)+m[2]+(m[3]?"/"+note(m[3],st,fl):"");}
+function usesFlats(chords){let b=false;for(const c of chords){const m=RE_FORM.exec(c);if(!m)continue;for(const n of [m[1],m[3]]){if(!n||n.length<2)continue;if(n[1]==="#")return false;b=true;}}return b;}
+const isDirective=t=>/^\{\s*[a-zA-Z_]+\s*(?::\s*.*?)?\s*\}$/.test(t);
+function chordsOf(text){const seen=new Set(),out=[];const add=c=>{if(!seen.has(c)){seen.add(c);out.push(c);}};
+ for(const raw of text.replace(/\r\n?/g,"\n").split("\n")){const l=raw.replace(/\t/g,"    ");const t=l.trim();if(!t||isDirective(t))continue;
+  const br=[...l.matchAll(/\[([^\]]*)\]/g)];
+  if(br.length){if(br.every(m=>isChord(m[1].trim()))){br.forEach(m=>add(m[1].trim()));}continue;}
+  if(isChordLine(l))(l.match(/\S+/g)).filter(isChord).forEach(add);}
+ return out;}
+function transposeLine(l,st,fl){
+ const br=[...l.matchAll(/\[([^\]]*)\]/g)];
+ if(br.length){if(br.every(m=>isChord(m[1].trim())))return l.replace(/\[([^\]]*)\]/g,(a,c)=>"["+chord(c.trim(),st,fl)+"]");return l;}
+ if(!isChordLine(l))return l;
+ let out="";for(const m of l.matchAll(/\S+/g)){const tok=isChord(m[0])?chord(m[0],st,fl):m[0];
+  if(out.length<m.index)out+=" ".repeat(m.index-out.length);else if(out.length)out+=" ";out+=tok;}
+ return out;}
+function transposeText(text,st,mode){const ch=chordsOf(text);const fl=mode==="flats"?true:mode==="sharps"?false:usesFlats(ch);
+ return text.replace(/\r\n?/g,"\n").split("\n").map(raw=>{const l=raw.replace(/\t/g,"    ");return isDirective(l.trim())?raw:transposeLine(l,st,fl);}).join("\n");}
+const OPEN_MAJ=new Set(["C","G","D","A","E"]),OPEN_MIN=new Set(["A","E","D"]);
+function isOpen(sym){const m=RE_FORM.exec(sym);if(!m)return false;const n=SH[rank(m[1])],s=m[2];const minor=(s.startsWith("m")&&!s.startsWith("maj"))||s.startsWith("min");return minor?OPEN_MIN.has(n):OPEN_MAJ.has(n);}
+const opens=(ch,capo)=>ch.filter(c=>isOpen(chord(c,-capo,false))).length;
+function suggestCapo(ch){if(!ch.length)return 0;let best=0,score=opens(ch,0);for(let c=1;c<=7;c++){const s=opens(ch,c);if(s>score){score=s;best=c;}}return best;}
+if(typeof module!=="undefined")module.exports={chord,usesFlats,suggestCapo,transposeText,chordsOf,isChord};
+
+const src=document.getElementById("src"),out=document.getElementById("out"),stEl=document.getElementById("st"),mode=document.getElementById("mode"),capoEl=document.getElementById("capo");
+let st=0;
+function render(){
+ const r=transposeText(src.value,st,mode.value);out.textContent=r;
+ stEl.textContent=(st>0?"+":"")+st;
+ const ch=chordsOf(r);
+ if(!ch.length){capoEl.textContent="Nenhum acorde encontrado ainda. Coloque-os na própria linha acima da letra, ou entre colchetes como [Am].";return;}
+ const c=suggestCapo(ch);
+ capoEl.textContent=c?"Mais fácil com capotraste na casa "+c+": toque "+ch.map(x=>chord(x,-c,false)).join(", ")+" (soa como "+ch.join(", ")+").":"Acordes: "+ch.join(", ")+". Este tom já fica melhor sem capotraste.";
+}
+document.getElementById("up").onclick=()=>{st=st>=11?0:st+1;render();};
+document.getElementById("down").onclick=()=>{st=st<=-11?0:st-1;render();};
+mode.onchange=render;src.oninput=render;
+document.getElementById("copy").onclick=()=>navigator.clipboard&&navigator.clipboard.writeText(out.textContent);
+render();
+</script>
+</body>
+</html>
